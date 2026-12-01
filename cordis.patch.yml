@@ -1,0 +1,8 @@
+# dsh-text-reader bundle patch
+# 安装方式一（推荐）：dsh plugin --profile desktop add github:NotWayOut/dsh-text-reader
+# 安装方式二（本地）：dsh plugin --profile desktop add file:<本仓库所在目录>\dsh-text-reader
+# 安装方式二（手动）：把本目录 link/复制进 <profile>/node_modules，然后在 profile 的
+# cordis.patch.yml 里加下面这三行。
+- insert:
+    - id: text-reader
+      name: 'dsh-text-reader'

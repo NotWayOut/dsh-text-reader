@@ -1,0 +1,11 @@
+node_modules/
+
+# 打包产物：以 GitHub Releases 附件发布，不进仓库
+dist/
+
+# 本地日志 / 临时文件
+*.log
+*.tgz
+*.zip
+.DS_Store
+Thumbs.db

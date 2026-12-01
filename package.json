@@ -1,0 +1,68 @@
+{
+  "name": "dsh-text-reader",
+  "version": "0.1.0",
+  "description": "Structured text reader for DeepSeek Harness: index a file once, then read ranges, search with whole-file counts, outline structure, and bucket statistics — with encoding detection (UTF-8/UTF-16/GBK) and a hard output budget instead of dumping megabytes into context.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./read": "./lib/read.js",
+    "./reader": "./lib/reader.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "treader": "./bin/treader.mjs"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.3.0",
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/reader.test.mjs test/plugin.test.mjs",
+    "bench": "node test/bench.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "read",
+    "text",
+    "log",
+    "grep",
+    "encoding",
+    "utf-16",
+    "gbk"
+  ],
+  "license": "MIT",
+  "author": "NotWayOut",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NotWayOut/dsh-text-reader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NotWayOut/dsh-text-reader/issues"
+  },
+  "homepage": "https://github.com/NotWayOut/dsh-text-reader#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "manifestVersion": 1
+  }
+}

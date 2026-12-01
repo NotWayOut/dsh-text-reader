@@ -11,18 +11,26 @@
 - 输出有硬预算（默认 24000 字符），截断时告诉你 `nextStartLine`，可以接着读；
 - 编码自动识别：UTF-8 / UTF-16LE·BE（含无 BOM）/ GBK·GB18030 / Big5；二进制文件直接拒读而不是塞进上下文。
 
+## 收录声明
+
+本项目授权 DSH Plugin（[https://dsh-plugin.org/](https://dsh-plugin.org/)）收录本仓库，并在该站展示插件信息。
+
+> This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
+
+- 收录类别：**Tools & Capabilities（工具与能力）**
+- 本插件由社区维护（作者 NotWayOut），与 DeepSeek AI 无隶属关系。
+
 ## 安装
 
 ```powershell
-# 推荐：走官方插件通道（会把本包加进 profile 的 bundles 并挂载）
-dsh plugin --profile desktop add "file:<本仓库所在目录>\dsh-text-reader"
+# 源码安装：公开仓库，pnpm 走 HTTPS，不需要任何凭据
+dsh plugin --profile web add github:NotWayOut/dsh-text-reader
+
+# 发布到 npm 之后的一键安装形态（目前尚未发布到 npm，见下方 Releases）
+dsh plugin --profile web add dsh-text-reader
 ```
 
-从 GitHub 安装（公开仓库，pnpm 走 HTTPS，不需要任何凭据）：
-
-```powershell
-dsh plugin --profile desktop add "github:NotWayOut/dsh-text-reader"
-```
+上例统一用 `--profile web`；换成你自己的 profile 名即可（DSH 默认桌面 profile 是 `desktop`）。通过插件通道安装会把本包加进 profile 的 bundles 并自动挂载。
 
 或手动挂载：把本目录链接/复制到 `<DSH_HOME>\profiles\desktop\node_modules\dsh-text-reader`，然后在同目录的 `cordis.patch.yml` 追加：
 
@@ -47,7 +55,7 @@ CLI 不需要安装，直接 `node bin/treader.mjs <file> [选项]`；想全局�
 | `SHA256SUMS.txt` | 两份产物的 sha256 |
 
 ```powershell
-dsh plugin --profile desktop add "file:<本仓库所在目录>\dsh-text-reader\dist\dsh-text-reader-0.1.0.tgz"
+dsh plugin --profile web add "file:<本仓库所在目录>\dsh-text-reader\dist\dsh-text-reader-0.1.0.tgz"
 ```
 
 重新打包：
@@ -90,6 +98,18 @@ read_text { path: "boot.log", mode: "outline" }                 # 章节骨架 /
 read_text { path: "boot.log", groupBy: "^(\\d\\d:\\d\\d:\\d\\d)", sort: "key" }   # 每秒日志密度
 read_text { path: "boot.log", groupBy: "\\s[VDIWEF] (\\w+?):" }                   # 按 tag 计数
 ```
+
+## 示例输出（本仓库自身真实运行）
+
+```text
+$ node bin/treader.mjs lib/reader.js --stats --group-by '^\s*(?:export |import )'
+456 lines · 15.8 KB · utf-8 · lf
+groupBy — 2 distinct key(s), 12 of 456 lines matched, 444 unmatched
+  export          8  ████████████████████████
+  import          4  ████████████
+```
+
+（文件头里的绝对路径已省略；正文与统计为原样输出。）
 
 ## CLI
 
